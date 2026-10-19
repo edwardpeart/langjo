@@ -18,12 +18,9 @@ import {
 } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
 import { entryService } from "@/features/entriesView/services/entriesService"
-import { mockEntries } from "@/features/entriesView/mockData"
 import type { EntryNode } from "@/features/sidebar/types/entries.types"
 import type { EntryReadResponse } from "@/features/entriesView/types/entries.types"
 import NewEntry from "@/features/newEntry/components/newEntry"
-
-const useMockSidebarData = import.meta.env.VITE_USE_MOCK_SIDEBAR === "true"
 
 export default function Dashboard() {
   const [crumbs, setCrumbs] = React.useState<
@@ -51,14 +48,6 @@ export default function Dashboard() {
       setIsLoadingEntry(true)
 
       try {
-        if (useMockSidebarData) {
-          const response =
-            mockEntries.find((item) => item.entry.id === entry.id) ??
-            mockEntries[0]
-          setSelectedEntry(response)
-          return
-        }
-
         const response = await entryService.getEntry(entry.id)
         setSelectedEntry(response)
       } catch (error) {

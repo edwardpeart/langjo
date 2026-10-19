@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react"
-import { mockVocab } from "@/features/vocabView/mockData"
 import { vocabService } from "@/features/vocabView/services/vocabService"
 import type {
   Vocab,
@@ -7,8 +6,6 @@ import type {
   GetVocabByIdResponse,
   GetVocabByEntryIdResponse,
 } from "@/features/vocabView/types/vocab.types"
-
-const useMockVocabData = import.meta.env.VITE_USE_MOCK_VOCAB === "true"
 
 export function useGetAllVocab() {
   const [vocab, setVocab] = useState<Vocab[] | null>(null)
@@ -19,14 +16,6 @@ export function useGetAllVocab() {
     let mounted = true
     setLoading(true)
     setError(null)
-
-    if (useMockVocabData) {
-      setVocab(mockVocab)
-      setLoading(false)
-      return () => {
-        mounted = false
-      }
-    }
 
     vocabService
       .getAllVocab()
@@ -61,14 +50,6 @@ export function useGetVocabById(vocabId: number) {
     setLoading(true)
     setError(null)
 
-    if (useMockVocabData) {
-      setVocab(mockVocab.find((item) => item.id === vocabId) ?? null)
-      setLoading(false)
-      return () => {
-        mounted = false
-      }
-    }
-
     vocabService
       .getVocabById(vocabId)
       .then((data: GetVocabByIdResponse | null) => {
@@ -101,14 +82,6 @@ export function useGetVocabByEntryId(entryId: number) {
     let mounted = true
     setLoading(true)
     setError(null)
-
-    if (useMockVocabData) {
-      setVocab(mockVocab.filter((item) => item.entryId === entryId))
-      setLoading(false)
-      return () => {
-        mounted = false
-      }
-    }
 
     vocabService
       .getVocabByEntryId(entryId)

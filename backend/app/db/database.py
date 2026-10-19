@@ -22,4 +22,6 @@ def init_db():
     from .models.entry_model import Entry  # noqa: F401
     from .models.vocab_model import Vocab  # noqa: F401
 
+    Base.metadata.create_all(bind=engine)
+
 
