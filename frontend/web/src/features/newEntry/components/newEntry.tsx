@@ -50,9 +50,7 @@ export function NewEntry({ entry, entryId, onSaved, onCancel }: Props) {
       return
     }
 
-    window.alert(
-      `New vocabulary added: ${result.newWordsAdded.join(", ") || "None"}`
-    )
+    window.alert(`New vocabulary added: ${result.newWordsAdded ?? 0}`)
     onSaved?.(result)
   }
 

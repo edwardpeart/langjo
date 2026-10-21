@@ -6,7 +6,7 @@ export type EntryCreateRequest = {
 
 export type EntryCreateResponse = {
     entry: EntryRead
-    newWordsAdded: string[]
+    newWordsAdded: number
 }
 
 export type EntryUpdateRequest = {
@@ -16,5 +16,5 @@ export type EntryUpdateRequest = {
 
 export type EntryUpdateResponse = {
     entry: EntryRead
-    newWordsAdded: string[]
+    newWordsAdded: number
 }

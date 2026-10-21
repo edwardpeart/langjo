@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.services.user_service import UserService
 from backend.app.services.vocab_service import VocabService
-from ..db.schemas import EntryCreateResponse, EntryReadResponse
+from ..db.schemas import EntryCreateResponse, EntryRead, EntryReadResponse
 
 from ..db.database import SessionLocal
 from ..db.repositories.entry_repo import EntryRepository
@@ -34,7 +34,8 @@ class JournalService:
                 )
             created = self.vocab_service.add(text, entry_id=entry.id, user_id=user_id)
             return EntryCreateResponse(
-                entry=entry, new_words_added=len(created)
+                entry=EntryRead.model_validate(entry),
+                new_words_added=len(created),
             )
         finally:
             db.close()
@@ -48,8 +49,8 @@ class JournalService:
 
             vocab = self.vocab_service.get_vocab_by_entry_id(entry_id, user_id=user_id)
             return EntryReadResponse(
-                entry=entry,
-                vocab=[item.dict_form for item in vocab],
+                entry=EntryRead.model_validate(entry),
+                vocab=[item.dict_form for item in (vocab or [])],
             )
         finally:
             db.close()
