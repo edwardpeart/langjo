@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from fastapi import Depends, HTTPException, status, APIRouter
+from fastapi import Body, Depends, HTTPException, status, APIRouter
 from backend.app.db.schemas import EntryRead, EntryReadResponse, EntryCreateResponse, EntryTreeResponse
 from backend.app.services.auth_service import get_current_user
 from backend.app.services.journal_service import JournalService
@@ -23,54 +23,7 @@ def get_all_entries(current_user=Depends(get_current_user)):
     return entries
 
 @router.get(
-        "{entry_id}",
-        response_model=EntryReadResponse,
-        status_code=status.HTTP_200_OK,
-        summary="Get an entry by ID",)
-def get_entry(entry_id: int, current_user=Depends(get_current_user)):
-    service = JournalService()
-    entry = service.get_entry(entry_id, user_id=current_user.id)
-    if not entry:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Entry with ID {entry_id} not found",
-        )
-    return entry
-
-@router.post(
-    "",
-    response_model=EntryCreateResponse,
-    status_code=status.HTTP_200_OK,
-    summary="Save new entry",
-)
-def create_entry(body: str, current_user=Depends(get_current_user)):
-    if not body.strip():
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Entry cannot be empty",
-        )
-
-    service = JournalService()
-    return service.save_entry(None, body, user_id=current_user.id)
-
-@router.put(
-    "{entry_id}",
-    response_model=EntryCreateResponse,
-    status_code=status.HTTP_200_OK,
-    summary="Update existing entry",)
-def update_entry(entry_id: int, body: str, current_user=Depends(get_current_user)):
-    service = JournalService()
-    entry_update = service.save_entry(entry_id, body, user_id=current_user.id)
-    if not body:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Entry cannot be empty",
-        )
-    return entry_update
-
-
-@router.get(
-    "tree",
+    "/tree",
     response_model=EntryTreeResponse,
     status_code=status.HTTP_200_OK,
     summary="Get entries as tree nodes",
@@ -79,17 +32,15 @@ def get_entry_tree(current_user=Depends(get_current_user)):
     service = JournalService()
     entries = service.get_all_entries(user_id=current_user.id)
     if not entries:
-        return EntryTreeResponse(__root__=[])
+        return EntryTreeResponse(tree=[])
 
     def to_title(created_at: datetime) -> str:
         return created_at.strftime("%d")
-        
 
     def to_preview(body: str) -> str:
         txt = (body or "").strip()
         return txt[:200] + ("..." if len(txt) > 200 else "")
 
-    # Group entries by year -> month
     tree: dict[str, dict[str, list[dict]]] = {}
     for e in entries:
         year = e.created_at.strftime("%Y")
@@ -140,5 +91,52 @@ def get_entry_tree(current_user=Depends(get_current_user)):
             }
         )
 
-    return EntryTreeResponse(__root__=root_nodes)
-    
+    return EntryTreeResponse(tree=root_nodes)
+
+@router.get(
+        "/{entry_id}",
+        response_model=EntryReadResponse,
+        status_code=status.HTTP_200_OK,
+        summary="Get an entry by ID",)
+def get_entry(entry_id: int, current_user=Depends(get_current_user)):
+    service = JournalService()
+    payload = service.get_entry(entry_id, user_id=current_user.id)
+    if not payload:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Entry with ID {entry_id} not found",
+        )
+    return payload
+
+@router.post(
+    "",
+    response_model=EntryCreateResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Save new entry",
+)
+def create_entry(payload: dict = Body(...), current_user=Depends(get_current_user)):
+    text = (payload.get("body") or "").strip()
+    if not text:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Entry cannot be empty",
+        )
+
+    service = JournalService()
+    return service.save_entry(None, text, user_id=current_user.id)
+
+@router.put(
+    "/{entry_id}",
+    response_model=EntryCreateResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Update existing entry",)
+def update_entry(entry_id: int, payload: dict = Body(...), current_user=Depends(get_current_user)):
+    text = (payload.get("body") or "").strip()
+    if not text:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Entry cannot be empty",
+        )
+
+    service = JournalService()
+    return service.save_entry(entry_id, text, user_id=current_user.id)

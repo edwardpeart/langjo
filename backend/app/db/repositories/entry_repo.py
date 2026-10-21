@@ -5,8 +5,9 @@ from ..models import entry_model
 
 
 class EntryRepository:
-    def create_entry(self, db: Session, item: schemas.EntryCreate):
-        entry = entry_model.Entry(body=item.body, user_id=item.user_id)
+    def create_entry(self, db: Session, item: schemas.EntryCreate, user_id=None):
+        resolved_user_id = user_id if user_id is not None else item.user_id
+        entry = entry_model.Entry(body=item.body, user_id=resolved_user_id)
         db.add(entry)
         db.commit()
         db.refresh(entry)

@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.services.user_service import UserService
 from backend.app.services.vocab_service import VocabService
-from ..db.schemas import EntryCreateResponse
+from ..db.schemas import EntryCreateResponse, EntryReadResponse
 
 from ..db.database import SessionLocal
 from ..db.repositories.entry_repo import EntryRepository
@@ -28,7 +28,10 @@ class JournalService:
             if entry_id is not None:
                 entry = self.entry_repo.update_entry(db, entry_id, EntryUpdate(body=text), user_id=user_id)
             else:
-                entry = self.entry_repo.create_entry(db, EntryCreate(body=text), user_id=user_id)
+                entry = self.entry_repo.create_entry(
+                    db,
+                    EntryCreate(body=text, user_id=str(user_id)),
+                )
             created = self.vocab_service.add(text, entry_id=entry.id, user_id=user_id)
             return EntryCreateResponse(
                 entry=entry, new_words_added=len(created)
@@ -39,7 +42,15 @@ class JournalService:
     def get_entry(self, entry_id: int, user_id: int):
         db: Session = SessionLocal()
         try:
-            return self.entry_repo.get_entry(db, entry_id, user_id)
+            entry = self.entry_repo.get_entry(db, entry_id, user_id)
+            if not entry:
+                return None
+
+            vocab = self.vocab_service.get_vocab_by_entry_id(entry_id, user_id=user_id)
+            return EntryReadResponse(
+                entry=entry,
+                vocab=[item.dict_form for item in vocab],
+            )
         finally:
             db.close()
 

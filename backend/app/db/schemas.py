@@ -100,7 +100,7 @@ class EntryCreateResponse(CamelModel):
 
 class EntryReadResponse(CamelModel):
     entry: EntryRead
-    vocab: List[VocabRead] = []
+    vocab: List[str] = []
 
 
 class VocabReadResponse(CamelModel):
@@ -129,4 +129,4 @@ class EntryNode(CamelModel):
 
 
 class EntryTreeResponse(CamelModel):
-    tree: List[EntryNode]
+    tree: List[EntryNode] = []

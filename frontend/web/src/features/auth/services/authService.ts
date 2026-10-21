@@ -16,7 +16,7 @@ export const authService = {
     },
 
     async login(data: LoginRequest): Promise<LoginResponse> {
-      const payload = qs.stringify({ email: data.email, password: data.password })
+      const payload = qs.stringify({ username: data.email, password: data.password })
       const response = await apiClient.post<LoginResponse>("/auth/login", payload, { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
       return response.data
     },

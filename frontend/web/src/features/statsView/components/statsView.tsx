@@ -27,7 +27,7 @@ export function StatsView() {
     {
       title: "Total Active Vocab",
       icon: TrendingUp,
-      value: stats.totalWords,
+      value: stats.totalVocab,
       description: "Total vocabulary words in active use",
     },
     {

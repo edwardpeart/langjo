@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="mx-auto grid w-full max-w-(--breakpoint-xl) gap-16 lg:grid-cols-2">
         <div>
           <header className="items-right flex gap-3">
-            <button className="rounded-full bg-primary/20 px-3 py-1 text-sm font-medium text-primary ring-offset-background transition-colors hover:bg-primary/20 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none">
+            <button className="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary ring-offset-background transition-colors hover:bg-primary/20 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none">
               Login
             </button>
           </header>

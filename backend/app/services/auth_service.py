@@ -1,3 +1,4 @@
+import hashlib
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -64,10 +65,19 @@ def get_current_user(
     return user
 
 
-def login_user(email: str, password: str):
+def login_user(email_or_username: str, password: str):
     db = SessionLocal()
     try:
-        user = UserRepository().authenticate(db, email, password)
+        repo = UserRepository()
+        user = None
+
+        if "@" in email_or_username:
+            user = repo.authenticate(db, email_or_username, password)
+        else:
+            user = repo.get_user_by_username(db, email_or_username)
+            if user and user.password_hash != hashlib.sha256(password.encode()).hexdigest():
+                user = None
+
         if user is None:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
