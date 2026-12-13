@@ -1,7 +1,7 @@
 # Ignore all journal entries
 data/entries/*
 data/vocab/*
-.github
+.github/instructions/
 journal/db/migrations/alembic/versions/*
 
 # But keep the directory itself

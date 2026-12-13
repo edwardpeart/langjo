@@ -15,6 +15,12 @@ dependencies = [
     "PyJWT",
 ]
 
+[project.optional-dependencies]
+test = [
+    "httpx2",
+    "pytest",
+]
+
 [project.scripts]
 langjo-api = "backend.app.cli:main"
 langjo-tui = "frontend.textual_ui.main:main"

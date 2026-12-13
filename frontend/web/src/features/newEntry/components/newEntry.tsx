@@ -66,6 +66,7 @@ export function NewEntry({ entry, entryId, onSaved, onCancel }: Props) {
 
         <CardContent className="flex flex-1 p-4">
           <Textarea
+            data-cy="entry-editor"
             value={draftText}
             readOnly={Boolean(savedBody)}
             onChange={(event) => setDraftText(event.target.value)}
@@ -89,6 +90,7 @@ export function NewEntry({ entry, entryId, onSaved, onCancel }: Props) {
             )}
 
             <Button
+              data-cy="save-entry"
               type="button"
               onClick={handleSave}
               disabled={saving || !draftText.trim()}

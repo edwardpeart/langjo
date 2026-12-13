@@ -75,6 +75,7 @@ export function LoginForm({
                 <FieldLabel htmlFor="email">Email</FieldLabel>
                 <Input
                   id="email"
+                  data-cy="login-email"
                   type="email"
                   placeholder="m@example.com"
                   value={formData.email}
@@ -95,6 +96,7 @@ export function LoginForm({
                 </div>
                 <Input
                   id="password"
+                  data-cy="login-password"
                   type="password"
                   placeholder="••••••••"
                   value={formData.password}
@@ -104,7 +106,7 @@ export function LoginForm({
                 />
               </Field>
               <Field>
-                <Button type="submit" disabled={isLoading}>
+                <Button data-cy="login-submit" type="submit" disabled={isLoading}>
                   {isLoading ? "Logging in..." : "Login"}
                 </Button>
                 <FieldDescription className="text-center">

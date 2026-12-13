@@ -108,6 +108,8 @@ function Tree({
   if (!item.hasChildren) {
     return (
       <SidebarMenuButton
+        data-cy="entry-node"
+        data-entry-id={item.id}
         className="data-[active=true]:bg-transparent"
         onClick={handleLeafClick}
       >

@@ -61,6 +61,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
               <FieldLabel htmlFor="name">Username</FieldLabel>
               <Input
                 id="name"
+                data-cy="signup-username"
                 type="text"
                 required
                 name="username"
@@ -72,6 +73,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
               <FieldLabel htmlFor="email">Email</FieldLabel>
               <Input
                 id="email"
+                data-cy="signup-email"
                 type="email"
                 placeholder="m@example.com"
                 required
@@ -88,6 +90,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
               <FieldLabel htmlFor="password">Password</FieldLabel>
               <Input
                 id="password"
+                data-cy="signup-password"
                 type="password"
                 required
                 name="password"
@@ -102,12 +105,19 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
               <FieldLabel htmlFor="confirm-password">
                 Confirm Password
               </FieldLabel>
-              <Input id="confirm-password" type="password" required />
+              <Input
+                id="confirm-password"
+                data-cy="signup-confirm-password"
+                type="password"
+                required
+              />
               <FieldDescription>Please confirm your password.</FieldDescription>
             </Field>
             <FieldGroup>
               <Field>
-                <Button type="submit">Create Account</Button>
+                <Button data-cy="signup-submit" type="submit">
+                  Create Account
+                </Button>
                 <FieldDescription className="px-6 text-center">
                   Already have an account? <a href="/login">Sign in</a>
                 </FieldDescription>

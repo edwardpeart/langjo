@@ -20,24 +20,28 @@ export function StatsView() {
   const cards = [
     {
       title: "Total Entries",
+      testId: "stat-total-entries",
       icon: Pen,
       value: stats.totalEntries,
       description: "Total journal entries written",
     },
     {
       title: "Total Active Vocab",
+      testId: "stat-total-vocab",
       icon: TrendingUp,
       value: stats.totalVocab,
       description: "Total vocabulary words in active use",
     },
     {
       title: "Current Streak",
+      testId: "stat-current-streak",
       icon: Flame,
       value: `${stats.currentStreak} days`,
       description: "Your current daily journaling streak",
     },
     {
       title: "New Vocab Today",
+      testId: "stat-new-vocab-today",
       icon: Lightbulb,
       value: stats.newVocabToday,
       description: "New vocabulary added today",
@@ -46,7 +50,7 @@ export function StatsView() {
 
   return (
     <div className="grid grid-cols-1 gap-3 px-3 sm:grid-cols-2 lg:px-4 xl:grid-cols-4">
-      {cards.map(({ title, icon: Icon, value, description }) => (
+      {cards.map(({ title, testId, icon: Icon, value, description }) => (
         <Card
           key={title}
           className="@container/card bg-card p-3 shadow-xs transition-transform hover:-translate-y-0.5"
@@ -58,7 +62,10 @@ export function StatsView() {
               </div>
               <span>{title}</span>
             </div>
-            <div className="mt-1 text-3xl font-semibold tracking-tight text-foreground tabular-nums">
+            <div
+              data-cy={testId}
+              className="mt-1 text-3xl font-semibold tracking-tight text-foreground tabular-nums"
+            >
               {value}
             </div>
           </CardHeader>

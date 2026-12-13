@@ -2,13 +2,13 @@ services:
   db:
     image: postgres:16
     environment:
-      POSTGRES_DB: langjo
+      POSTGRES_DB: ${POSTGRES_DB:-langjo}
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
       - "${DB_PORT:-5433}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d langjo"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ${POSTGRES_DB:-langjo}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -18,7 +18,7 @@ services:
       context: .
       dockerfile: Dockerfile.backend
     environment:
-      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/langjo
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/${POSTGRES_DB:-langjo}
       LANGJO_SECRET_KEY: ${LANGJO_SECRET_KEY:-dev-secret}
       LANGJO_ALGORITHM: ${LANGJO_ALGORITHM:-HS256}
       LANGJO_ACCESS_TOKEN_EXPIRE_MINUTES: ${LANGJO_ACCESS_TOKEN_EXPIRE_MINUTES:-60}
@@ -52,3 +52,14 @@ services:
         condition: service_healthy
     ports:
       - "${FRONTEND_PORT:-5174}:5173"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:5173').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
